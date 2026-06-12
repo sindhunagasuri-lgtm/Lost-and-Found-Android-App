@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigation graph for FreezeApp (fragments must match these class names) -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <!-- Home -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.freezeapp.HomeFragment"
+        android:label="Home" >
+        <action
+            android:id="@+id/action_home_to_freeze"
+            app:destination="@id/freezeFragment" />
+        <action
+            android:id="@+id/action_home_to_accounts"
+            app:destination="@id/accountsFragment" />
+        <action
+            android:id="@+id/action_home_to_history"
+            app:destination="@id/historyFragment" />
+        <action
+            android:id="@+id/action_home_to_settings"
+            app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/freezeFragment"
+        android:name="com.example.freezeapp.FreezeFragment"
+        android:label="Freeze Fragment" >
+        <action
+            android:id="@+id/action_freezeFragment_to_processingFragment"
+            app:destination="@id/processingFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/processingFragment"
+        android:name="com.example.freezeapp.ProcessingFragment"
+        android:label="Processing Fragment" />
+
+
+
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.example.freezeapp.ResultFragment"
+        android:label="Result" >
+        <action
+            android:id="@+id/action_result_to_home"
+            app:destination="@id/homeFragment"
+
+            app:popUpToInclusive="false" />
+    </fragment>
+
+
+    <!-- Other screens -->
+    <fragment
+        android:id="@+id/accountsFragment"
+        android:name="com.example.freezeapp.AccountsFragment"
+        android:label="Accounts" />
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.example.freezeapp.HistoryFragment"
+        android:label="History" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.freezeapp.SettingsFragment"
+        android:label="Settings" />
+</navigation>

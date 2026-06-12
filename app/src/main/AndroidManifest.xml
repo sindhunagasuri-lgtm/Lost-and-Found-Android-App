@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.freezeapp">
+
+    <!-- ✅ Permissions -->
+    <!-- To show notifications (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- To restart scheduled tasks after reboot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Required for Foreground Services -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- Optional: Internet access if needed -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FreezeApp">
+
+        <!-- ✅ RegisterActivity (for sign-up) -->
+        <activity android:name=".RegisterActivity" />
+
+        <!-- ✅ Launcher: LoginActivity is the entry point -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true"
+            android:theme="@style/Theme.FreezeApp">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ✅ Main activity that holds fragments -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <!-- ✅ Foreground Service -->
+        <service
+            android:name=".FreezeForegroundService"
+            android:exported="false" />
+
+
+
+        <receiver android:name=".FreezeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.example.freezeapp.ACTION_FREEZE" />
+                <action android:name="com.example.freezeapp.ACTION_UNFREEZE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".WifiBR"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.net.wifi.WIFI_STATE_CHANGED"/>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+
+        <service android:name=".WifiMonitorService" />
+
+
+
+
+        <!-- ✅ FreezeProvider: handles freeze_items table -->
+        <provider
+            android:name=".data.FreezeProvider"
+            android:authorities="com.example.freezeapp.provider"
+            android:exported="false" />
+
+        <provider
+            android:name=".AccountsProvider"
+            android:authorities="com.example.freezeapp.provider"
+            android:exported="false" />
+
+        <provider
+            android:name=".AccountsProvider"
+            android:authorities="com.example.freezeapp.accountsprovider"
+            android:exported="true" />
+
+
+        <receiver
+            android:name=".GeofenceBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="GEOFENCE_TRANSITION" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".WifiReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.net.wifi.WIFI_STATE_CHANGED" />
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+
+
+
+</manifest>
+
